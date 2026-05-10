@@ -48,4 +48,10 @@ public class CoffeeMachine {
         }
     }
 
+    public void refillInventory(int milkQuantity, int beanQuantity) {
+        inventoryMangementService.addMilk(milkQuantity);
+        inventoryMangementService.addBeans(beanQuantity);
+        System.out.println("Inventory refilled: " + milkQuantity + "ml of milk and " + beanQuantity + "g of beans added.");
+    }
+
 }

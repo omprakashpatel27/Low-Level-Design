@@ -19,10 +19,6 @@ Core Object and Relationship
 
 API and Class Members 
 - API : /status , /display , /buyCoffee/{coffeeType} , /refill
-= Coffee : prepare 
-- CoffeeTypes : addCoffee, removeCoffee
-- Milk : status
-- Beans : status 
 
 Deep Dive (Is code scalable , maintainable, follows solid principle, extensible ?)
 -

@@ -11,10 +11,8 @@ public class Application {
         beverageService.addBeverage(new Espresso());
         beverageService.addBeverage(new Latte());
 
-        inventoryMangementService.addBeans(500);
-        inventoryMangementService.addMilk(500);
-
         CoffeeMachine coffeeMachine = new CoffeeMachine(inventoryMangementService, beverageService);
+        coffeeMachine.refillInventory(1000, 500); 
 
         coffeeMachine.displayCoffeeMenu();
         coffeeMachine.prepareBeverage("Cuppuccino");
