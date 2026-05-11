@@ -1,0 +1,27 @@
+Design parking Lot 
+
+- Functional Requirement
+1. separate floor for bike parking & car parking 
+2. driver should know if there is parking available or not 
+3. driver should pay for parking 
+4. when driver left parking spot should be empty 
+
+- Non Functional Requirement
+1. concurrency handling 
+2. exception handling
+3. extensible 
+4. logging / monitoring 
+
+Core Object and Relationship 
+- ParkingLot (ParkingSevice, PaymentService)
+- ParkingService (List<Spot> spots, addSpot , findEmptySpot, removeSpot, exitProcess, parkingProcess)
+- PaymentService (doPayment, getReceipt)
+
+Classes 
+- Spot(id, floor, space , vehicle, status)
+- paymentStragtey(credit card, upi, ...)
+- vehicle (interface then different vehicles)
+
+Where we need to handle concurrency ? 
+- adding Spot, removing Spot (parking Process, exit process)
+- while doing payment 
