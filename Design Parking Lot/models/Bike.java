@@ -4,7 +4,7 @@ public class Bike implements Vehicle {
 
     public Bike(String vehicleNumber) {
         this.vehicleNumber = vehicleNumber;
-        this.vehicleType = "BIKE";
+        this.vehicleType = Vehicle.BIKE.name();
     }
 
     @Override

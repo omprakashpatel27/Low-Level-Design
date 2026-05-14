@@ -19,7 +19,7 @@ public class ParkingService {
 
     public synchronized Spot findAvailableSpot(Vehicle vehicle) {
         for(Spot spot : spots) {
-            if(spot.isAvailable() && spot.canFitVehicle(vehicle)) {
+            if(spot.isAvailable() && spot.vehicleType(vehicle.getVehicleType())) {
                 return spot;
             }
         }
