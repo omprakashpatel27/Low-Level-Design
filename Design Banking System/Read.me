@@ -1,0 +1,54 @@
+Design Banking System 
+
+Functional Requirement 
+- user is able to create the bank account
+- user is able to deposit the money and withdraw the money 
+- user is able to transfer the money from one account to other 
+- system should maintain audit log for every transaction
+
+Non-Functional Requirement
+- Extensibility 
+- Concurrency Handling 
+- Exception & Error handling 
+- idempotency support for duplicate request 
+- logging & Monitoring (for failures and successful transactions .. don't print PII data)
+
+
+Class Diagram 
+- API layer (BankingSystem -> Singleton Class)
+  createAccount(User user, AccountType accountType)
+  depositMoney(userId, accountNumber, Amount amount) 
+  withdrawMoney(userId, accountNumber, Amount amount)
+  TransferMoney(accountNumber1, accountNumber2, amount)
+
+- Service Layer 
+  AccountService 
+    - createAccount(User user , AccountType type) -> validation (if account exist or not) , create it(account number)
+      & store in db , return BankDetail (account number , type, , amount, status, createdAt)
+  TransactionService
+    - depositMoney(userid, accountnumber, amount) -> validation (if account exists , no duplicate accounts), add amount to user bank
+      return bank detail 
+    - withdrawMoney(userid, accountnumber, amount) -> validation (if account exists , no duplicate accounts, and amount is present), add remove amount from user bank
+      return bank detail 
+    - TransferMoney(transaction key, accountNumber1, accountNumber2, amount) -> validation (if account exists and amount is present, also check for idempotency through transaction key) , then transfer the money 
+      it should be atomic if either withdraw or deposit fail rollback both
+      save audit logs on successful
+      return Transaction
+  Audit Service 
+    - getAuditLogs(startDate, endDate) return List<Audit>
+
+    for audit -> every transaction should be logged 
+    concurrency -> withdraw , deposit , cration and transfer all should have lock before performing any business logic 
+
+- Repository Layer 
+    - UserRepo -> List<User> 
+    - AuditRepo -> List<Audit> 
+
+- models 
+    - User (id, name, ...., BankDetails)
+    - BankDetails(id, accountNumber, type, amount, createdAt, status)
+    - Transaction(id, transactionKey, fromAccountNumber ,toAccountNumber, amount, status, timeStamp)
+    - Audit(id, transaction id, timestamp)
+
+- Design Pattern that can be used 
+    - Factory Pattern for account type
